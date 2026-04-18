@@ -9,6 +9,11 @@ module.exports = {
 		react: {
 			version: 'detect',
 		},
+		'import/resolver': {
+            typescript: {
+                alwaysTryTypes: true,
+                project: path.resolve(__dirname, 'tsconfig.json'),
+            },}
 	},
 	extends: [
 		'plugin:@typescript-eslint/recommended',
