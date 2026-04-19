@@ -1,9 +1,9 @@
+import { cartSlice } from '@/entities/cart/model/cart';
+import { productsSlice } from '@/entities/product/model/products';
+import { userSlice } from '@/entities/user/model/user';
+import { authApi } from '@/shared/store/api/authApi';
+import { productsApi } from '@/shared/store/api/productsApi';
 import { combineReducers } from 'redux';
-import { userSlice } from '../slices/user';
-import { cartSlice } from '../slices/cart';
-import { productsSlice } from '../slices/products';
-import { authApi } from '../api/authApi';
-import { productsApi } from '../api/productsApi';
 
 export const rootReducer = combineReducers({
 	[userSlice.name]: userSlice.reducer,

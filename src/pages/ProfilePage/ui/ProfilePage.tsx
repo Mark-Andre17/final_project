@@ -1,93 +1,53 @@
+import { WithProtection } from '@/features/auth/HOC/WithProtection';
 import s from './ProfilePage.module.css';
 import classNames from 'classnames';
-import { ButtonBack } from '../../../shared/ui/ButtonBack';
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
+import { ButtonBack } from '@/shared/ui/ButtonBack';
+
+import { useState } from 'react';
+import { Modal } from '@/shared/ui/Modal/Modal';
 
 export const ProfilePage = WithProtection(() => {
+	const [isEditingProfile, setIsEditingProfile] = useState(false);
+	const [isChangingPassword, setIsChangingPassword] = useState(false);
+
 	return (
 		<>
 			<ButtonBack />
 			<h1 className={s['form__title']}>Мои данные</h1>
-			<form className={classNames(s['form'], s['form'])}>
-				<div className={s['form__row']}>
-					<label className={s['form__label']} htmlFor='name'>
-						{''}
-						<input
-							className={s['input']}
-							name='name'
-							id='name'
-							type='text'
-							placeholder='Введите ваше имя'
-						/>
-					</label>
-					<label className={s['form__label']}>
-						{''}
-						<input
-							className={s['input']}
-							name='about'
-							id='about'
-							type='text'
-							placeholder='Описание профессии'
-						/>
-					</label>
-				</div>
-				<div className={s['form__row']}>
-					<label className={s['form__label']}>
-						{''}
-						<input
-							className={s['input']}
-							name='avatar'
-							id='avatar'
-							type='url'
-							placeholder='Введите ссылку на аватарку'
-						/>
-					</label>
-					<label className={s['form__label']}>
-						{''}
-						<input
-							className={s['input']}
-							name='email'
-							id='email'
-							type='text'
-							placeholder='email'
-						/>
-					</label>
-				</div>
 
-				<button
-					type='submit'
-					className={classNames(
-						s['form__btn'],
-						s['secondary'],
-						s['maxContent']
-					)}>
-					Сохранить
+			<div className={s.profileInfo}>
+				<p>Имя: Иван Иванов</p>
+				<p>Email: ivan@example.com</p>
+				<button onClick={() => setIsEditingProfile(true)}>
+					Редактировать профиль
 				</button>
-			</form>
-			<h2 className={s['form__title']}>Изменить пароль</h2>
-			<form className={classNames(s['form'], s['form'])}>
-				<div className={classNames(s['form__row'], s['form__row_min'])}>
-					<label className={s['form__label']}>
-						{''}
-						<input
-							className={s['input']}
-							name='password'
-							id='password'
-							type='password'
-							placeholder='Пароль'
-						/>
-					</label>
-				</div>
-				<button
-					type='submit'
-					className={classNames(
-						s['form__btn'],
-						s['secondary'],
-						s['maxContent']
-					)}>
-					Сохранить
+				<button onClick={() => setIsChangingPassword(true)}>
+					Изменить пароль
 				</button>
-			</form>
+			</div>
+
+			<Modal
+				isOpen={isEditingProfile}
+				onClose={() => setIsEditingProfile(false)}>
+				<h2>Редактирование профиля</h2>
+				<form className={s.form}>
+					<input name='name' placeholder='Имя' />
+					<input name='about' placeholder='О себе' />
+					<input name='avatar' placeholder='Ссылка на аватар' />
+					<input name='email' placeholder='Email' />
+					<button type='submit'>Сохранить</button>
+				</form>
+			</Modal>
+
+			<Modal
+				isOpen={isChangingPassword}
+				onClose={() => setIsChangingPassword(false)}>
+				<h2>Изменение пароля</h2>
+				<form className={s.form}>
+					<input name='password' type='password' placeholder='Новый пароль' />
+					<button type='submit'>Сохранить</button>
+				</form>
+			</Modal>
 		</>
 	);
 });

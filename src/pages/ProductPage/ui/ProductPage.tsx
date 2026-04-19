@@ -1,18 +1,18 @@
 import s from './ProductPage.module.css';
 import { useLocation } from 'react-router-dom';
 import classNames from 'classnames';
-import truckSVG from '../../../shared/assets/icons/truck.svg';
-import qualitySVG from '../../../shared/assets/icons/quality.svg';
-import { Rating } from '../../../shared/ui/Rating';
-import { ButtonBack } from '../../../shared/ui/ButtonBack';
-import { LikeButton } from '../../../shared/ui/LikeButton';
-import { ReviewList } from '../../../widgets/ReviewList/ui/ReviewList';
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { useGetProductQuery } from '../../../shared/store/api/productsApi';
-import { ProductCartCounter } from '../../../shared/ui/ProductCartCounter/ui/ProductCartCounter';
-import { useAppSelector } from '../../../shared/store/utils';
-import { cartSelectors } from '../../../shared/store/slices/cart';
-import { CartCounter } from '../../../shared/ui/CartCounter';
+import { WithProtection } from '@/features/auth/HOC/WithProtection';
+import { useAppSelector } from '@/shared/store/utils';
+import { cartSelectors } from '@/entities/cart/model/cart';
+import { useGetProductQuery } from '@/shared/store/api/productsApi';
+import { ButtonBack } from '@/shared/ui/ButtonBack';
+import { Rating } from '@/shared/ui/Rating';
+import { ProductCartCounter } from '@/features/cart/ui/ProductCartCounter';
+import { ReviewList } from '@/features/reviews/ui/ReviewList/ReviewList';
+import { ReactComponent as TruckSVG } from '@/shared/assets/icons/truck.svg';
+import { ReactComponent as QualitySVG } from '@/shared/assets/icons/quality.svg';
+import { LikeButton } from '@/features/likes/ui';
+import { CartCounter } from '@/features/cart';
 
 export const ProductPage = WithProtection(() => {
 	const location = useLocation();
@@ -61,7 +61,7 @@ export const ProductPage = WithProtection(() => {
 
 					<LikeButton product={product} />
 					<div className={classNames(s['product__delivery'])}>
-						<img src={truckSVG} alt='truck' />
+						<TruckSVG />
 						<div className={classNames(s['product__right'])}>
 							<h3 className={classNames(s['product__name'])}>
 								Доставка по всему Миру!
@@ -79,7 +79,7 @@ export const ProductPage = WithProtection(() => {
 						</div>
 					</div>
 					<div className={classNames(s['product__delivery'])}>
-						<img src={qualitySVG} alt='quality' />
+						<QualitySVG />
 						<div className={classNames(s['product__right'])}>
 							<h3 className={classNames(s['product__name'])}>
 								Гарантия качества

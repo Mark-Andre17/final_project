@@ -1,0 +1,1 @@
+export { ProductCartCounter } from './ProductCartCounter';

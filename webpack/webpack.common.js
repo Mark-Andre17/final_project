@@ -4,7 +4,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const path = require('path'); //для того чтобы превратить отнсительный путь в абсолютный мы будем использовать пакет path
 const webpack = require('webpack');
 require('dotenv').config({ path: path.resolve(__dirname, '..', '.env') });
-
+console.time('⏱️ Webpack build time');
 const production = process.env.NODE_ENV === 'production';
 
 module.exports = {
@@ -91,5 +91,12 @@ module.exports = {
 		new webpack.DefinePlugin({
 			'process.env': JSON.stringify(process.env),
 		}),
+		    {
+      apply: (compiler) => {
+        compiler.hooks.done.tap('BuildTimePlugin', () => {
+          console.timeEnd('⏱️ Webpack build time');
+        });
+      },
+    },
 	],
 };

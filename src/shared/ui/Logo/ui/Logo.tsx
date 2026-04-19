@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
-import LogoIcon from '../assets/logo.svg';
+import { ReactComponent as LogoIcon } from '../assets/logo.svg';
 import s from './Logo.module.css';
+import { memo } from 'react';
 
-export const Logo = () => {
+export const Logo = memo(() => {
 	return (
 		<Link to='/'>
-			<img className={s['logo__pic']} src={LogoIcon} alt='Логотип компании' />
+			<LogoIcon className={s['logo__pic']} />
 		</Link>
 	);
-};
+});

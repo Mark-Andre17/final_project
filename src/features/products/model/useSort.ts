@@ -1,0 +1,31 @@
+import { productsActions, productsSelectors } from '@/entities/product';
+import { useAppDispatch, useAppSelector } from '@/shared/store/utils';
+import { useCallback, useMemo } from 'react';
+
+interface SortParams {
+	title: string;
+	value: Sort;
+	href: string;
+}
+export const useSort = () => {
+	const dispatch = useAppDispatch();
+
+	const sort = useAppSelector(productsSelectors.getSort);
+
+	const setSort = useCallback(
+		(newSort: Sort) => {
+			dispatch(productsActions.setSort(newSort));
+		},
+		[dispatch]
+	);
+	const sortParams = useMemo<SortParams[]>(
+		() => [
+			{ title: 'Дешевые', value: 'low-price', href: '#' },
+			{ title: 'Дорогие', value: 'high-price', href: '#' },
+			{ title: 'Новые', value: 'newest', href: '#' },
+			{ title: 'Старые', value: 'oldest', href: '#' },
+		],
+		[]
+	);
+	return { sort, setSort, sortParams };
+};
