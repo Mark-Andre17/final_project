@@ -1,8 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit';
-import AppApi from '../api/ApiServise';
 import { rootReducer } from './reducers/rootReducer';
-import { authApi } from './api/authApi';
-import { productsApi } from './api/productsApi';
+import AppApi from '@/shared/api/ApiServise';
+import { authApi } from '@/shared/store/api/authApi';
+import { productsApi } from '@/shared/store/api/productsApi';
 
 export const store = configureStore({
 	reducer: rootReducer,

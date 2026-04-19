@@ -1,21 +1,41 @@
-import { ReactComponent as TrashIcon } from '../../../../../shared/assets/icons/trash.svg';
+import { ReactComponent as TrashIcon } from '@/shared/assets/icons/trash.svg';
 import { Link } from 'react-router-dom';
 import s from '../../CartPage.module.css';
 import classNames from 'classnames';
 import { useDispatch } from 'react-redux';
-import { cartActions } from '../../../../../shared/store/slices/cart';
-import { CartCounter } from '../../../../../shared/ui/CartCounter';
+import { cartActions } from '@/entities/cart/model/cart';
+import { CartCounter } from '@/features/cart';
+import { useOptimistic, useRef } from 'react';
 
 type CartItemProps = {
 	product: CartProduct;
 };
+
 export const CartItem = ({ product }: CartItemProps) => {
 	const dispatch = useDispatch();
 	const { id, name, images, price, discount } = product;
+	const formRef = useRef<HTMLFormElement>(null);
+	const [optimisticState, addOptimistic] = useOptimistic(
+		{ isDeleted: false },
+		(state, newState: { isDeleted: boolean }) => ({
+			...state,
+			...newState,
+		})
+	);
 
-	const handleDelete = () => {
-		dispatch(cartActions.deleteCartProduct(id));
+	const handleDelete = async () => {
+		addOptimistic({ isDeleted: true });
+		try {
+			await dispatch(cartActions.deleteCartProduct(id));
+		} catch (error) {
+			console.error('Ошибка удаления товара:', error);
+		}
 	};
+
+	if (optimisticState.isDeleted) {
+		return null;
+	}
+
 	return (
 		<div className={classNames(s['cart-item'])}>
 			<div className={classNames(s['cart-item__desc'])}>
@@ -48,8 +68,11 @@ export const CartItem = ({ product }: CartItemProps) => {
 								</div>
 							</div>
 						</div>
-						<button className={classNames(s['cart-item__bnt-trash'])}>
-							<TrashIcon onClick={handleDelete} />
+						<button
+							className={classNames(s['cart-item__bnt-trash'])}
+							onClick={handleDelete}
+							aria-label='Удалить товар'>
+							<TrashIcon />
 						</button>
 					</div>
 				</div>

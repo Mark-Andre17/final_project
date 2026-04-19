@@ -1,13 +1,13 @@
 import classNames from 'classnames';
 import s from './Header.module.css';
-import { Logo } from '../../../shared/ui/Logo';
-import { Search } from '../../../shared/ui/Search/ui/Search';
 import { Link } from 'react-router-dom';
-import { useAppSelector } from '../../../shared/store/utils';
-import { userSelectors } from '../../../shared/store/slices/user';
-import { isLiked } from '../../../shared/utils';
-import { useProducts } from '../../../shared/store/hooks/useProducts';
-import { cartSelectors } from '../../../shared/store/slices/cart';
+import { useProducts } from '@/features/products/model/useProducts';
+import { useAppSelector } from '@/shared/store/utils';
+import { userSelectors } from '@/entities/user/model/user';
+import { cartSelectors } from '@/entities/cart/model/cart';
+import { isLiked } from '@/shared/utils';
+import { Logo } from '@/shared/ui/Logo';
+import { Search } from '@/features/products/ui/Search/Search';
 
 export const Header = () => {
 	const { products } = useProducts();

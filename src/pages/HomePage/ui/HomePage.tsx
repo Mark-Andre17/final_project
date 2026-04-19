@@ -1,8 +1,8 @@
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { WithQuery } from '../../../shared/store/HOCs/WithQuery';
-import { LoadMore } from '../../../shared/ui/LoadMore';
-import { CardList } from '../../../widgets/CardList';
-import { useProducts } from '../../../shared/store/hooks/useProducts';
+import { WithProtection } from '@/features/auth/HOC/WithProtection';
+import { WithQuery } from '@/shared/store/HOCs/WithQuery';
+import { useProducts } from '@/features/products/model/useProducts';
+import { CardList } from '@/widgets/CardList';
+import { LoadMore } from '@/features/products';
 
 const CardListWithQuery = WithQuery(CardList);
 
